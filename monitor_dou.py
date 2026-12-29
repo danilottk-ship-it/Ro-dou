@@ -40,8 +40,16 @@ def buscar_dou_orgao(orgao: str, data_str: str) -> list[dict]:
         f"https://www.in.gov.br/consulta/-/buscar/dou?"
         f"q={query}&s=todos&exactDate=dia&sortType=0"
     )
-    resp = requests.get(url, headers=HEADERS, timeout=30)
-    resp.raise_for_status()
+    resp = None
+    for tentativa in range(1, 4):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=90)
+            resp.raise_for_status()
+            break
+        except requests.exceptions.RequestException as e:
+            print(f"Tentativa {tentativa} falhou: {e}")
+            if tentativa == 3:
+                raise
 
     # Extrai o JSON embutido na página de resultados do in.gov.br
     match = re.search(r'<script id="_br_com_seatecnologia_in_buscadou_BuscaDouPortlet_params"[^>]*>(.*?)</script>', resp.text, re.DOTALL)
