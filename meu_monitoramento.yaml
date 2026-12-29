@@ -1,0 +1,23 @@
+dag:
+  id: monitoramento_mapa_scri
+  description: Recortes diários do DOU - MAPA, SCRI e comércio exterior
+  search:
+    dou_sections:
+      - SECAO_1
+      - SECAO_2
+    date: DIA
+    sources:
+      - DOU
+    departments:
+      - "Ministério da Agricultura e Pecuária"
+    ignore_terms:
+      - "aposentadoria"
+      - "pensão"
+      - "retificação"
+      - "fiscal de contrato"
+  report:
+    telegram:
+      bot_token: ${TELEGRAM_BOT_TOKEN}
+      chat_id: ${TELEGRAM_CHAT_ID}
+    subject: "Recorte DOU — {{ ds }}"
+    skip_null: true
