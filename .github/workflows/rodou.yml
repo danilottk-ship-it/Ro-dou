@@ -23,6 +23,7 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install -r requirements.txt
+          pip install pandas
 
       - name: Executar busca e enviar para o Telegram
         env:
